@@ -1,13 +1,21 @@
-# The Babul desktop app, from its release: built files only (the source stays private).
+# The Babul Mac app, from its release: built files only (the source stays private).
 cask "babul-app" do
-  version "0.2.47"
-  sha256 "5f81a8a891899843c5636863c36d6b0115338674a04075447373afcae7c0e244"
+  version "0.32.0"
+  sha256 "a23bedce39d089b9e23fe4a30b4575896102155e365ef8e1f542e05ddf8f736a"
 
-  url "https://github.com/babulhq/homebrew-tap/releases/download/app-v#{version}/Babul-#{version}-arm64.zip"
+  url "https://github.com/babulhq/homebrew-tap/releases/download/v#{version}/Babul-#{version}-arm64.zip"
   name "Babul"
-  desc "Company knowledge kept in sync for every AI tool"
+  desc "Runs your company's work with your own Claude Code"
   homepage "https://babul.dev/"
 
+  livecheck do
+    url "https://github.com/babulhq/homebrew-tap/releases/latest/download/latest.json"
+    strategy :json do |json|
+      json["version"]
+    end
+  end
+
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
 
@@ -20,12 +28,15 @@ cask "babul-app" do
   end
 
   zap trash: [
-    "~/Library/Application Support/dev.babul.desktop",
-    "~/Library/WebKit/dev.babul.desktop",
+    "~/Library/Application Support/dev.babul.mac",
+    "~/Library/Caches/dev.babul.mac",
+    "~/Library/WebKit/dev.babul.mac",
   ]
 
   caveats <<~EOS
-    Babul runs its tasks with Claude Code on this Mac:
+    Babul gives its work to Claude Code on this Mac. The app installs it on its
+    first page, or:
       brew install --cask claude-code
+    The app also puts the babul command in place by itself.
   EOS
 end
