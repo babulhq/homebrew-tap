@@ -1,7 +1,7 @@
 # The Babul Mac app, from its release: built files only (the source stays private).
 cask "babul-app" do
-  version "0.53.0"
-  sha256 "e20519f47505e2eb5c29548e568dec8afa0cf6b1ce63bf4636ed609d757d2de7"
+  version "0.53.1"
+  sha256 "e56065d5fa23c77e37789002a0a972738a3fb621c7f09f8335eac8986101c42a"
 
   url "https://github.com/babulhq/homebrew-tap/releases/download/v#{version}/Babul-#{version}-arm64.zip"
   name "Babul"
