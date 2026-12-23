@@ -3,8 +3,8 @@
 class Babul < Formula
   desc "Gives work to your own Claude Code, each task on its own copy of the repo"
   homepage "https://babul.dev"
-  url "https://github.com/babulhq/homebrew-tap/releases/download/v0.32.0/babul-0.32.0-arm64.tar.gz"
-  sha256 "bdfc4ae168432973d8766941744210f539ef70e17ed64ea582a042af81d00624"
+  url "https://github.com/babulhq/homebrew-tap/releases/download/v0.53.0/babul-0.53.0-arm64.tar.gz"
+  sha256 "04db0213a0884e8bba8a4a155142d9ea5f2ae180e8bd3c38ee693a8c201fff10"
 
   depends_on arch: :arm64
   depends_on "gh"
